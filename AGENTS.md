@@ -16,8 +16,7 @@ Aplicación web de pedidos de camisetas personalizadas por sublimación. Proyect
 - Frontend: HTML5, CSS3 y JavaScript puro, adaptable a escritorio y móvil.
 - Backend: C#, ASP.NET Core Web API con controladores y Entity Framework Core. Aplicar Repository y DTO; servicios del modelo para las reglas de negocio.
 - Base de datos: SQL Server. Justificar el diseño hasta 3FN durante la fase 3.
-- Alojamiento previsto: MonsterASP.NET Free. Somee pertenece a la configuración anterior.
-- .NET 10 LTS es la versión propuesta, condicionada a prueba real de despliegue. No cambiar SDK, motor, alojamiento ni framework de frontend sin registrar y resolver el motivo con el equipo.
+- .NET 10 LTS es la versión propuesta. No cambiar SDK, motor ni framework de frontend sin registrar y resolver el motivo con el equipo.
 - La propuesta vigente sirve frontend y backend desde el mismo origen. Detallar en fase 3 el recorrido vista, controlador, modelo y persistencia.
 
 ## Organización y alcance
@@ -86,7 +85,6 @@ La única carpeta activa es `C:/proyectos/Proyecto_fase_1_ing_software`. Trabaja
 - Probar API: `dotnet test ImpactoTextil.slnx --no-build`.
 - Ensayar modelo: `./scripts/Test-Modelo.ps1 -Servidor localhost`. Crea y elimina únicamente su propia base temporal; requiere SQL Server, sqlcmd y permiso para crear bases.
 - Ejecutar: `dotnet run --project src/backend/ImpactoTextil.Api --launch-profile https`.
-- Generar paquete: `dotnet publish src/backend/ImpactoTextil.Api -c Release -o artifacts/publicacion --no-restore`.
 - La conexión se lee de `ConnectionStrings__ImpactoTextil`; nunca incorporar credenciales al repositorio.
 - CU-01, CU-02, CU-04, CU-09 y disponibilidad están implementados localmente. Hay registro, sesiones, catálogo público y administrativo, fotos públicas, baja lógica, entidades y migración inicial. Pedidos, pagos y producción siguen pendientes. Ver README y `docs/fase-3/08-registro-clientes.md` a `11-catalogo-publico.md`. No confundir implementación local con revisión humana, integración en main o alojamiento.
 - Iniciar aplicación y preparar base: `./scripts/Iniciar-Local.ps1`. Suite con SQL real: `./scripts/Test-Registro.ps1`.
@@ -99,8 +97,6 @@ La única carpeta activa es `C:/proyectos/Proyecto_fase_1_ing_software`. Trabaja
 - CU-09 conserva fotos públicas en `storage/catalogo`, fuera de wwwroot y de los futuros archivos privados. Solo referencias generadas por el servidor; subida JPG/PNG validada con StbImageSharp 2.30.16, límite técnico 10 000 000 bytes y 12 millones de píxeles. No aceptar URL externas ni rutas privadas como imagen de Producto. Respaldar base y fotos conjuntamente.
 - Edición de Producto: el cliente envía `version`, huella de sus campos con precio canónico de dos decimales; dentro de una transacción se bloquea y relee la fila antes de comparar/guardar. Conflicto: 409. No agrega campos al modelo de negocio ni reemplaza su historial. Precio en JSON como cadena decimal para conservar centavos.
 - CU-04 expone solo variantes activas por GET `/api/productos` y `/api/productos/{id}`, con DTO público sin versión administrativa. El detalle vuelve a consultar disponibilidad y precio; 404 si está inactivo o no existe. CU-06 deberá revalidar la variante dentro de su propia operación; una consulta pública no reserva ni autoriza un pedido.
-- Publicación reproducible: `./scripts/Preparar-Publicacion.ps1` restaura versiones fijadas, exige todas las pruebas aprobadas sin omisiones, genera sitio.zip y SQL idempotente separado, manifiesto y huellas. Requiere construcción limpia; el modo `-PermitirCambiosLocales` marca explícitamente un ensayo. Una carpeta parcial mantiene NO-PUBLICAR.txt. No publicar storage, perfiles, .env, certificados ni appsettings por entorno; configurar secretos externamente.
-- `./scripts/Test-Publicacion.ps1 -UrlBase 'https://SITIO/'` hace 14 comprobaciones públicas de lectura con TLS validado, sin crear cuentas ni datos. No acredita escrituras, archivos privados autorizados, carga ni disponibilidad mensual. Yirardy confirmó el 29 de octubre de 2026 que aún no tiene cuenta MonsterASP.NET; conservar alojamiento pendiente.
 - En Carlos_Borrell hay servicios administrativos preparatorios y correcciones de historial, almacenamiento privado, importes JSON y consulta consistente del expediente. Siguen sin controladores, registro DI ni pantallas conectadas de pedidos. Ver `docs/seguimiento/correcciones-carlos-2026-10-30.md`. Se ejecutaron 18 comprobaciones de archivos/serialización; no prueban pagos ni concurrencia SQL. El usuario aplazó contratos con Dylan, migraciones, pruebas funcionales de pagos, main, alojamiento e informe final.
 - CU-10 cuenta además con prototipo navegable en `prototipo-pedidos.html`, enlazado desde administración. Usa datos ficticios y memoria; solo consulta GET /api/sesion. Diez comprobaciones de interfaz con sesión interceptada; no acreditan API/SQL ni pagos. Ver `docs/fase-3/13-prototipo-revision-pedidos.md`. El CU continúa en construcción.
 - El diseño de clases de CU-10 está en `docs/fase-3/14-diseno-clases-cu10.md`, con tres fuentes Mermaid, SVG y `diagramas/Clases_CU10.drawio`. Distingue clases existentes, vista JavaScript y frontera de controlador pendiente. Regenerar solo esas figuras con `scripts/Generar-Clases-CU10.py`; no confundir el diseño con implementación HTTP/SQL terminada.

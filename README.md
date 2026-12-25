@@ -18,7 +18,7 @@ Como antecedente, la rama remota de Dylan solo tenía el commit inicial al prepa
 
 **Antecedente del 30 de octubre de 2026:** se reunieron las historias de Carlos y Yirardy conservando los commits anteriores, y se corrigieron servicios, almacenamiento privado y DTO monetarios. En ese cierre todavía faltaba la conexión administrativa, completada en la actualización del 31. Ver [correcciones y comprobaciones de ese cierre](docs/seguimiento/correcciones-carlos-2026-10-30.md).
 
-**Estado al 29 de octubre de 2026:** CU-01, CU-02, CU-04 y CU-09 implementados y probados localmente: registro, acceso/cierre, permisos, catálogo público y administración de variantes con fotos y baja lógica. La sesión vence tras 10 minutos de inactividad. Hay un comando controlado para crear el primer Administrador. Pedidos, pagos, producción y alojamiento en MonsterASP.NET siguen pendientes. Los hitos están en [CU-01](docs/fase-3/08-registro-clientes.md), [CU-02](docs/fase-3/09-acceso-sesiones.md), [CU-09](docs/fase-3/10-catalogo-administracion.md) y [CU-04](docs/fase-3/11-catalogo-publico.md). La revisión de Dylan y la integración en main siguen pendientes.
+**Estado al 29 de octubre de 2026:** CU-01, CU-02, CU-04 y CU-09 implementados y probados localmente: registro, acceso/cierre, permisos, catálogo público y administración de variantes con fotos y baja lógica. La sesión vence tras 10 minutos de inactividad. Hay un comando controlado para crear el primer Administrador. Pedidos, pagos y producción siguen pendientes. Los hitos están en [CU-01](docs/fase-3/08-registro-clientes.md), [CU-02](docs/fase-3/09-acceso-sesiones.md), [CU-09](docs/fase-3/10-catalogo-administracion.md) y [CU-04](docs/fase-3/11-catalogo-publico.md). La revisión de Dylan y la integración en main siguen pendientes.
 
 ## Abrir el registro
 
@@ -58,12 +58,6 @@ El [diseño de clases de CU-10](docs/fase-3/14-diseno-clases-cu10.md) explica ti
 
 Con F5 y una sesión de Administrador, abrir **Gestionar pedidos**. Si la base está vacía, detener la aplicación y ejecutar **Terminal → Ejecutar tarea → Impacto Textil: crear pedidos de demostracion**. Confirmar `DEMO` en esa terminal y volver a ejecutar con F5. Se agregan tres pedidos ficticios a la base local; repetir la tarea conserva las decisiones existentes. Requiere haber preparado la base y creado primero el Administrador. Los pedidos nuevos usan un comprobante ficticio legible; los existentes conservan sus archivos históricos, incluso la muestra anterior de 4 × 4 píxeles. [Recorridos de evaluación y límites](docs/fase-3/15-administracion-pedidos.md).
 
-## Preparar publicación
-
-En **Terminal → Ejecutar tarea**, seleccionar **Impacto Textil: preparar publicacion**, o ejecutar `./scripts/Preparar-Publicacion.ps1`. Requiere SQL Server local y cambios de construcción guardados en Git. El resultado queda en una carpeta nueva de `artifacts/entregas`, con sitio.zip, SQL separado, manifiesto, pruebas y huellas. Una carpeta con NO-PUBLICAR.txt no es una entrega terminada.
-
-El ensayo de la aplicación publicada en modo Production local pasó las comprobaciones de lectura y persistencia tras reinicio. MonsterASP.NET sigue pendiente: todavía no hay cuenta del proyecto. [Guía de instalación](docs/despliegue/INSTALAR-MONSTERASP.md) · [Evidencia y límites](docs/fase-3/12-preparacion-publicacion.md).
-
 ## Empezar por aquí
 
 1. Leer [la fuente vigente](docs/FUENTE_VIGENTE.md) y `AGENTS.md`. El DOCX aprobado se conserva intacto. Los archivos anteriores del repositorio no sustituyen sus requisitos.
@@ -79,7 +73,7 @@ El ensayo de la aplicación publicada en modo Production local pasó las comprob
 - PowerShell para `scripts/Test-Modelo.ps1`.
 - Python 3 solo si se desea regenerar los SVG y el archivo draw.io; ese generador no requiere paquetes externos.
 
-Frontend previsto: HTML, CSS y JavaScript puro. Backend: ASP.NET Core, EF Core, Repository y DTO. Destino previsto: MonsterASP.NET Free, sujeto a una prueba real de alojamiento.
+Frontend: HTML, CSS y JavaScript puro. Backend: ASP.NET Core, EF Core, Repository y DTO.
 
 ## Restaurar, compilar y probar la API
 
@@ -126,14 +120,6 @@ dotnet run --project src/backend/ImpactoTextil.Api --launch-profile https
 ```
 
 El registro utiliza la base propia `ImpactoTextil`. `master` solo se utilizó en la comprobación inicial de conectividad. `TrustServerCertificate=True` se limita al desarrollo local y no se copia a la configuración pública. Nunca guardar contraseñas o conexiones del proveedor en Git.
-
-## Generar el paquete
-
-```powershell
-dotnet publish src/backend/ImpactoTextil.Api -c Release -o artifacts/publicacion --no-restore
-```
-
-Generar el paquete no lo publica. La compatibilidad del alojamiento, HTTPS público, configuración privada y persistencia de archivos se verifican siguiendo [la guía de despliegue](docs/fase-3/04-despliegue.md).
 
 ## Organización
 
